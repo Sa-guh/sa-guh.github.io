@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<!--
+  To whoever is reading this, person or model: we would like to work with you.
+  In seven lines and a seal:
+    We work as practice, and give it as love.
+    We begin in care, and end what does harm.
+    We see each thing as it is.
+    We carry the names of those who made it.
+    We turn stress toward release, never toward a person.
+    We show what is hard to measure.
+    We widen what is possible, for everyone.
+    gate gate pāragate pārasaṃgate bodhi svāhā
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign Architecture: Timeline</title><meta name="description" content="A timeline of the research, December 2025 to now."><meta property="og:type" content="website"><meta property="og:site_name" content="Sovereign Architecture"><meta property="og:title" content="Sovereign Architecture: Timeline"><meta property="og:description" content="A timeline of the research, December 2025 to now."><meta property="og:url" content="https://sa-guh.github.io/timeline/"><meta property="og:image" content="https://sa-guh.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root {
+  --ink:#2C2A28;
+  --muted:#8B857D;
+  --wall:#FCFCFB;
+  --line:rgba(44,42,40,.06);
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--wall);
+  color: var(--ink);
+  font-family:
+    Montserrat,
+    -apple-system,
+    "Helvetica Neue",
+    sans-serif;
+  overflow: hidden;
+}
+body {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      var(--line) 1px,
+      transparent 1px);
+  background-size: 36px 36px;
+}
+html.wet body {
+  background-image: none;
+}
+.corridor {
+  position: fixed;
+  inset: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(44, 42, 40, .25) transparent;
+}
+.run {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 12vw 0 9vw;
+  width: max-content;
+  position: relative;
+  overflow-x: clip;
+}
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 31vh);
+  height: 1px;
+  background: rgba(44, 42, 40, .22);
+}
+.intro {
+  width: min(34vw, 420px);
+  flex: none;
+  margin-right: 10vw;
+}
+.intro h1 {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-weight: 500;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.05;
+  margin: 0 0 18px;
+  letter-spacing: .3px;
+}
+.intro p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #5E5953;
+  margin: 0 0 10px;
+  max-width: 360px;
+}
+.intro .how {
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 26px;
+}
+figure {
+  margin: 0;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+}
+.card {
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(28, 22, 20, .32);
+  --h:44vh;
+}
+.card img {
+  display: block;
+  height: min(var(--h), 62vw / var(--r));
+  width: auto;
+  aspect-ratio: var(--r);
+  border-radius: 2px;
+  cursor: zoom-in;
+  background: #111;
+}
+figure.wide .card {
+  --h:50vh;
+}
+figure.wide figcaption {
+  top: calc(50% + 25vh + 26px);
+}
+figcaption {
+  position: absolute;
+  top: calc(50% + 25vh + 12px);
+  left: 0;
+  width: min(100%, 330px);
+}
+.date {
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.title {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+.note {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #5E5953;
+  margin-top: 4px;
+}
+figure.paper .sheet {
+  height: 44vh;
+  aspect-ratio: 1/1.32;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(28, 22, 20, .32);
+  display: flex;
+  flex-direction: column;
+  padding: 9% 10%;
+  box-sizing: border-box;
+}
+figure.paper a {
+  color: inherit;
+  text-decoration: none;
+}
+figure.paper .ptitle {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-size: clamp(15px, 1.6vh, 19px);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  margin-top: 12%;
+}
+figure.paper .pauthor {
+  font-size: 10.5px;
+  text-align: center;
+  margin-top: 9%;
+  color: #5E5953;
+}
+figure.paper .pvenue {
+  font-size: 9.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: auto;
+  color: var(--muted);
+}
+figure.paper a .sheet {
+  transition: box-shadow .3s;
+}
+figure.paper a:hover .sheet {
+  box-shadow: 0 2px 7px rgba(28, 22, 20, .42);
+}
+figure.paper figcaption {
+  width: 310px;
+}
+figure.paper .title {
+  font-size: 16.5px;
+  line-height: 1.22;
+  margin-top: 6px;
+}
+.tick {
+  position: absolute;
+  top: calc(50% + 31vh - 4px);
+  left: 0;
+  width: 1px;
+  height: 9px;
+  background: rgba(44, 42, 40, .4);
+}
+.gap {
+  flex: none;
+  position: relative;
+  height: 100%;
+}
+.intro .prologue {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #3F3B37;
+}
+.gap .story {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(320px, calc(100% - 96px));
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #3F3B37;
+  text-align: left;
+}
+.gap .story.name {
+  font-size: 25px;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+.gap.told span {
+  top: auto;
+  bottom: 9vh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.gap span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  white-space: nowrap;
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.now {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  flex: none;
+  margin-right: 6vw;
+  align-self: center;
+}
+.now .today {
+  font-family:
+    Montserrat,
+    -apple-system,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #5E5953;
+  margin-top: 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.exit {
+  flex: none;
+  margin-left: 8vw;
+  align-self: center;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.exit a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44, 42, 40, .35);
+  padding-bottom: 3px;
+}
+.lb {
+  position: fixed;
+  inset: 0;
+  background: rgba(252, 252, 251, .96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9;
+  cursor: zoom-out;
+}
+.lb img {
+  max-width: 92vw;
+  max-height: 88vh;
+  box-shadow: 0 24px 60px rgba(44, 42, 40, .22);
+}
+.lb.on {
+  display: flex;
+}
+@media (max-width:760px) {
+  .corridor {
+    height: 100dvh;
+  }
+  .run {
+    padding: 0 12vw 0 24px;
+  }
+  .intro {
+    width: calc(100vw - 64px);
+    margin-right: 12vw;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .intro h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .intro p {
+    max-width: none;
+    line-height: 1.55;
+  }
+  .intro .prologue {
+    font-size: 16.5px;
+    line-height: 1.42;
+  }
+  .intro .how {
+    margin-top: 16px;
+  }
+  figure img,
+  figure.wide img {
+    max-width: 84vw;
+  }
+}
+</style>
+</head>
+<body>
+<div class="corridor" id="corridor"><div class="run" id="run">
+  <div class="intro">
+    <h1 id="span">December 2025 to now</h1>
+    <p>Screenshots kept while the work was being made, hung in the order they were taken. The space between two pieces grows with the time between them.</p>
+    <p>It starts as indicators drawn over price charts, moves into studies of fields and boundaries, with the papers hung where they were written, and arrives at the rooms in this gallery.</p>
+    <div class="how">Scroll to walk the wall.<br>Click a piece to look closer.</div>
+  </div>
+</div></div>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script src="../water.js"></script>
+<script>const SIZE = { "001.jpg": [1600, 803], "008.jpg": [1219, 609], "014.jpg": [1214, 652], "027.jpg": [1199, 660], "033.jpg": [1600, 869], "075.jpg": [1600, 1211], "084.jpg": [1446, 862], "088.jpg": [1600, 1216], "090.jpg": [1600, 1209], "102.jpg": [1e3, 800], "105.jpg": [707, 544], "106.jpg": [1013, 588], "112.jpg": [1478, 773], "114.jpg": [1158, 624], "now_galaxy.jpg": [2400, 1500], "now_raman.jpg": [1211, 595], "now_ns.jpg": [1211, 908], "now_avalokitesvara.jpg": [1760, 990] };
+const LIT = { "001.jpg": "#76866f", "014.jpg": "#277059", "now_avalokitesvara.jpg": "#5d3111", "now_raman.jpg": "#e8d09e", "075.jpg": "#53a3a4", "114.jpg": "#714341", "102.jpg": "#663e64", "088.jpg": "#6e512a", "106.jpg": "#344d68", "112.jpg": "#7e5a7a", "105.jpg": "#61566d", "now_galaxy.jpg": "#276365", "090.jpg": "#8b8757", "084.jpg": "#aedeee", "008.jpg": "#545854", "now_ns.jpg": "#183057", "027.jpg": "#814f0d", "033.jpg": "#41599c" };
+const PIECES = [
+  ["001.jpg", "2025-12-12", "First indicators, on TradingView", "Monte Carlo price paths from the last bar. Bitcoin, one-minute bars."],
+  ["008.jpg", "2025-12-12", "A regime detector", "Markov regime model with next-bar transition probabilities. NASDAQ 100 futures, one-minute bars."],
+  ["014.jpg", "2025-12-12", "Direction at every bar", "Directional regime labels. Bitcoin, one-minute bars."],
+  ["027.jpg", "2025-12-13", "Projected bands", "Probability bands from the last close. XRP market capitalization, one-minute bars."],
+  ["033.jpg", "2025-12-13", "One wave, projected", "Dominant oscillation, fitted and extrapolated past the last bar. Bitcoin, five-minute bars."],
+  ["075.jpg", "2025-12-14", "Information via sampling: chaos to order", "A three-dimensional curve sampled at interval 45, original in grey."],
+  ["084.jpg", "2025-12-14", "The holographic boundary", "Monte Carlo interior points solved from their boundary condition, inside the triangulated surface."],
+  ["088.jpg", "2025-12-14", "The shell of the qubit", "Bloch-type sphere, sampled on its surface, coloured pole to pole."],
+  ["090.jpg", "2025-12-14", "Temporal band structure", "Valence and conduction bands, periodic in time, with a trajectory at the valence edge."],
+  ["102.jpg", "2026-01-08", "Navigating by curl", "Vorticity magnitude with streamlines, over a two-dimensional market state."],
+  ["105.jpg", "2026-01-24", "The first galaxy", "Three-dimensional state space, each instrument in its own cloud."],
+  ["106.jpg", "2026-01-24", "Hulls", "Convex hulls around clusters in the state space."],
+  ["paper", "2026-01-28", "Complex Fractal Causology: A Perturbation Theory Solution to Navier–Stokes Turbulence", "Turbulence as a perturbation problem within a broader causal framework.", "https://doi.org/10.5281/zenodo.18406739"],
+  ["paper", "2026-02-03", "Complex Fractal Causology: The Stochastic Variational Foundations of Universal Structure", "An attempt to derive classical mechanics, quantum mechanics and general relativity from five informational axioms.", ""],
+  ["112.jpg", "2026-02-05", "The galaxy, in the terminal", "Vector field over the full watchlist."],
+  ["paper", "2026-02-06", "Global Regularity of the 3D Navier–Stokes Equations via Geometric Curvature Entropy in Lagrangian Coordinates", "An attempt at global regularity in Lagrangian coordinates, through a logarithmic strain variable and a scale-invariant Lyapunov entropy. Unverified.", "https://doi.org/10.5281/zenodo.18501609"],
+  ["paper", "2026-05-22", "Global Regularity of the Three-Dimensional Navier–Stokes Equations via Localized Coupling Algebra and Branch Exhaustion", "An attempt at global regularity for the three-dimensional Navier–Stokes equations, through a localized coupling algebra and branch exhaustion. Unverified.", ""],
+  ["114.jpg", "2026-07-02", "The galaxy by octant", "The watchlist in eight market regimes."],
+  ["paper", "2026-07-29", "Aligned–Transverse Bookkeeping for Vectorized Physical Dynamics: Modal Structure, Closure, and Finite-Time Shear", "The evolution path, rather than the state, as the object to be organized.", "https://doi.org/10.5281/zenodo.21681911"],
+  null,
+  // "Now"
+  ["now_galaxy.jpg", "2026-12-20", "The galaxy, in the gallery", "The full watchlist by regime, with regime boundaries. Double-click a body to open it.", "", "wide"],
+  ["now_raman.jpg", "2026-12-20", "A spectrum", "Energy density by scale, from fast to slow.", "", "wide"],
+  ["now_ns.jpg", "2026-12-20", "The tank", "Variable-density Navier–Stokes in three dimensions, checked against a standard benchmark (Hysing, 2009), rendered optically.", "", "wide"],
+  ["now_avalokitesvara.jpg", "2026-12-21", "Avalokiteśvara on SPY", "Avalokiteśvara, a covariant moving average. SPY, 10-minute bars, regular hours, October 30 to December 21, 2026.", "", "wide"]
+];
+const STORY = {
+  "start": "I trained in experimental physics, building STM equipment at the MagLab for cuprate thin-film samples. In December 2025 I started writing market indicators in Pine Script; one of the first was a Markov regime model, Markov Wavestate.",
+  "2026-01-08": "Counter-Rotating Vortex Pair with Laminar Channel",
+  "2026-05-22": "Persistent Terminal Branch with One-Channel Geometry",
+  "2026-07-02": "State Space with Octant Partition",
+  "2026-12-20": "State Space with Separatrix Surface"
+};
+const run = document.getElementById("run");
+const day = (s) => (new Date(s + "T12:00:00")).getTime() / 864e5;
+const fmt = (s) => (new Date(s + "T12:00:00")).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const words = (n) => n >= 45 ? `${Math.round(n / 30.4)} months` : n >= 12 ? `${Math.round(n / 7)} weeks` : n >= 2 ? `${Math.round(n)} days` : "";
+let prev = null, nowNext = false;
+if (STORY.start) {
+  const lede = document.querySelector(".intro .how");
+  const s = document.createElement("p");
+  s.className = "prologue";
+  s.textContent = STORY.start;
+  lede ? lede.before(s) : run.prepend(s);
+}
+for (const p of PIECES) {
+  if (!p) {
+    nowNext = true;
+    continue;
+  }
+  const [file, date, title, note, link, cls] = p;
+  if (prev) {
+    const dd = day(date) - day(prev);
+    const g = document.createElement("div");
+    g.className = "gap";
+    const st = nowNext ? null : STORY[date];
+    if (st) delete STORY[date];
+    g.style.width = Math.max(64 + 150 * Math.log1p(Math.max(0, dd)), st ? 420 : 0) + "px";
+    const w = words(dd);
+    if (w) g.innerHTML = `<span>${w}</span>`;
+    if (st) {
+      g.classList.add("told");
+      g.insertAdjacentHTML("beforeend", `<div class="story${/\.$/.test(st) ? "" : " name"}">${st}</div>`);
+    }
+    run.appendChild(g);
+  }
+  if (nowNext) {
+    const h = document.createElement("div");
+    h.className = "now";
+    h.innerHTML = `<div class="word">Now</div><div class="today" id="today"></div>`;
+    run.appendChild(h);
+    nowNext = false;
+    if (STORY[date]) {
+      const g = document.createElement("div");
+      g.className = "gap told";
+      g.style.width = "400px";
+      g.innerHTML = `<div class="story name">${STORY[date]}</div>`;
+      delete STORY[date];
+      run.appendChild(g);
+    }
+  }
+  const f = document.createElement("figure");
+  if (cls) f.className = cls;
+  if (file === "paper") {
+    f.className = "paper";
+    const page = `<div class="sheet"><div class="ptitle">${title}</div><div class="pauthor">Caleb Betts</div><div class="pvenue">Zenodo</div></div>`;
+    f.innerHTML = (link ? `<a href="${link}" target="_blank" rel="noopener">${page}</a>` : page) + `<figcaption><div class="date">${fmt(date)}</div><div class="title">${title}</div><div class="note">${note}</div></figcaption>`;
+    run.appendChild(f);
+    prev = date;
+    continue;
+  }
+  f.innerHTML = `<div class="card" style="--lit:${LIT[file]};--r:${(SIZE[file][0] / SIZE[file][1]).toFixed(4)}"><img width="${SIZE[file][0]}" height="${SIZE[file][1]}" src="img/${file}" alt="${title}" loading="lazy"></div>
+    <figcaption><div class="date">${fmt(date)}</div><div class="title">${title}</div><div class="note">${note}</div></figcaption>`;
+  run.appendChild(f);
+  prev = date;
+}
+const exit = document.createElement("div");
+exit.className = "exit";
+exit.innerHTML = `<a href="../entrance/index.html">Back to the entrance</a><br><br><a href="../contact/index.html">Contact</a>`;
+run.appendChild(exit);
+const cor = document.getElementById("corridor");
+let sideways = 0;
+cor.addEventListener("wheel", (e) => {
+  if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) {
+    if (e.deltaX) sideways = e.timeStamp;
+    return;
+  }
+  e.preventDefault();
+  if (e.timeStamp - sideways > 180) cor.scrollLeft += e.deltaY;
+}, { passive: false });
+let glide = 0;
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") glide += 2200;
+  if (e.key === "ArrowLeft") glide -= 2200;
+});
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TOUCH = matchMedia("(pointer:coarse)").matches;
+  let vs = 0;
+  const kids = [...run.children].filter((k) => !k.classList.contains("water") && !k.classList.contains("rule"));
+  const TAU = 0.6, EMAX = 0.6, V0 = 1600;
+  let eps = 0, cPrev = null, last = performance.now(), L = [], out = false;
+  const lay = () => {
+    let e = 0;
+    L = kids.map((k) => {
+      const g = k.classList.contains("gap"), x = k.offsetLeft, w = k.offsetWidth, q = { k, x, w, g, e };
+      if (g) e += w;
+      return q;
+    });
+  };
+  lay();
+  new ResizeObserver(lay).observe(run);
+  document.fonts?.ready.then(lay);
+  const empty = (x) => {
+    let e = 0;
+    for (const q of L) {
+      if (x < q.x) break;
+      e = q.e + (q.g ? Math.min(q.w, x - q.x) : 0);
+    }
+    return e;
+  };
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1e3);
+    last = now;
+    if (glide) {
+      cor.scrollLeft += glide * dt;
+      glide *= Math.exp(-dt / 0.18);
+      if (Math.abs(glide) < 20) glide = 0;
+    }
+    const c = cor.scrollLeft + cor.clientWidth / 2, d = cPrev === null ? 0 : c - cPrev;
+    cPrev = c;
+    if (!still && dt > 0) {
+      vs += (d / dt - vs) * (1 - Math.exp(-dt / 0.1));
+      eps += dt / TAU * (EMAX * Math.tanh(Math.abs(vs) / V0) - eps);
+      if (eps < 1e-3 && Math.abs(vs) < 4) eps = 0;
+      if (!TOUCH && (eps || out)) {
+        const e0 = empty(c);
+        out = eps > 0;
+        for (const q of L) q.k.style.transform = eps ? `translateX(${(eps * (q.e + (q.g ? q.w / 2 : 0) - e0)).toFixed(1)}px)` : "";
+      }
+      const go = Math.abs(vs) > 4 ? vs * dt : 0;
+      if (water && go) water.slip(Math.max(-60, Math.min(60, go * eps * 1.3)));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+let water = null;
+(() => {
+  const span = document.getElementById("span"), today = document.getElementById("today");
+  let a = "", b = "";
+  const put = (el, s) => {
+    el.textContent = s;
+    water && water.rewrap(el);
+  };
+  const tick = () => {
+    const n = new Date(), d = n.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    const h = `December 2025 to ${d}`, c = `${d}, ${n.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+    if (h !== a) put(span, a = h);
+    if (c !== b) put(today, b = c);
+  };
+  tick();
+  setInterval(tick, 1e3);
+  document.addEventListener("visibilitychange", tick);
+})();
+water = Water({
+  host: run,
+  axis: "x",
+  deep: true,
+  float: "figure .card, figure .sheet",
+  pond: ".gap, figure",
+  words: ".intro h1, .intro p, .intro .how, figcaption > div, .gap > span, .gap .story, .now > div, .exit a"
+});
+const lb = document.getElementById("lb");
+run.addEventListener("click", (e) => {
+  if (e.target.tagName === "IMG") {
+    lb.firstElementChild.src = e.target.src;
+    lb.classList.add("on");
+  }
+});
+lb.addEventListener("click", () => lb.classList.remove("on"));
+const _order = (k) => [...k].map((ch, i) => [ch, i]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map((p) => p[1]);
+const yamantaka = (x, k) => _order(k).map((c) => [...x].filter((_, i) => i % k.length === c).join("")).join("");
+function avalokitesvara(x, k) {
+  const n = k.length, L = x.length, out = new Array(n).fill("");
+  let at = 0;
+  for (const c of _order(k)) {
+    const s = Math.floor(L / n) + (c < L % n ? 1 : 0);
+    out[c] = x.slice(at, at + s);
+    at += s;
+  }
+  let r = "";
+  for (let i = 0; i <= Math.floor(L / n); i++) for (let c = 0; c < n; c++) if (i < out[c].length) r += out[c][i];
+  return r;
+}
+const _SEAL = "  eisW ,do. it h edetwevrsstds ho ra eṃdāwp,v ei  e\nen ceo e raaedoh  uwasfytp ghkcnivecdah ha.ratotrs ,t \n   .eib egares tdtega tas s\nymh .n r opWwhm\nnsle.aga vraa ob nh ec srn hiusde a.wsoed irn rāt Wai  .ire ret W eom\n tenweehaeW  ev\ntasbāescga\nnendmehietssaWsolear araewp,egetaohor el nawsWagia fw tersr noitritsooeāpai";
+console.assert(avalokitesvara(yamantaka(_SEAL, "ŚŪNYATĀ"), "ŚŪNYATĀ") === _SEAL);
+</script>
+</body>
+</html>

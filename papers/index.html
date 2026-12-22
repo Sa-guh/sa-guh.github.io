@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sovereign Architecture: Papers</title><meta name="description" content="Caleb Betts: preprints in fluid dynamics and stochastic methods."><meta property="og:type" content="website"><meta property="og:site_name" content="Sovereign Architecture"><meta property="og:title" content="Sovereign Architecture: Papers"><meta property="og:description" content="Caleb Betts: preprints in fluid dynamics and stochastic methods."><meta property="og:url" content="https://sa-guh.github.io/papers/"><meta property="og:image" content="https://sa-guh.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../palette.css">
+<style>html {
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font-family:
+    Montserrat,
+    -apple-system,
+    sans-serif;
+  overflow-x: clip;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      var(--line) 1px,
+      transparent 1px);
+  background-size: 36px 36px;
+}
+html.wet body {
+  background-image: none;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8vh 44px 12vh;
+}
+h1 {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-weight: 500;
+  font-size: clamp(36px, 6.4vw, 72px);
+  line-height: 1.05;
+  margin: 3vh 0 0;
+  text-align: center;
+}
+article {
+  margin-top: 100px;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 52px;
+  align-items: start;
+}
+article:nth-of-type(even) {
+  grid-template-columns: 1fr 1.12fr;
+}
+article:nth-of-type(even) .first {
+  order: 2;
+}
+.rest {
+  display: grid;
+  gap: 52px;
+  margin-top: 88px;
+}
+.uses {
+  width: 88%;
+  justify-self: end;
+}
+article:nth-of-type(even) .uses {
+  justify-self: start;
+}
+.sheet {
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(28, 22, 20, .32);
+  padding: 52px 50px 46px;
+  box-sizing: border-box;
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: #2C2A28;
+}
+h2 {
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 16px;
+  text-align: center;
+  text-wrap: balance;
+}
+.by {
+  text-align: center;
+  font-size: 18px;
+}
+.meta {
+  text-align: center;
+  font-size: 15px;
+  color: #5E5953;
+  margin-top: 3px;
+}
+.meta a {
+  color: inherit;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  text-align: center;
+}
+.first h3 {
+  margin-top: 28px;
+}
+.rest h3 {
+  text-align: left;
+}
+.abs {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+}
+.status {
+  margin: 22px 0 0;
+  padding-top: 12px;
+  font-style: italic;
+  font-size: 16px;
+  color: #4A4540;
+  position: relative;
+}
+.status::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 1px;
+  background: rgba(44, 42, 40, .35);
+}
+ol,
+ul {
+  margin: 0;
+  padding-left: 22px;
+}
+li {
+  margin: 0 0 8px;
+  padding-left: 4px;
+}
+li:last-child {
+  margin: 0;
+}
+.back {
+  display: inline-block;
+  margin: 84px 22px 0 0;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44, 42, 40, .3);
+}
+@media (max-width:760px) {
+  main {
+    padding: 7vh 18px 10vh;
+  }
+  article,
+  article:nth-of-type(even) {
+    margin-top: 92px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 46px;
+  }
+  article:nth-of-type(even) .first {
+    order: 0;
+  }
+  .rest {
+    margin-top: 0;
+    gap: 46px;
+  }
+  .sheet {
+    padding: 32px 24px 28px;
+  }
+  h2 {
+    font-size: 23px;
+  }
+  .abs {
+    text-align: left;
+  }
+  .uses {
+    width: 92%;
+  }
+}
+</style></head><body><main>
+<h1>Papers, newest first</h1>
+<article>
+  <div class="sheet first"><h2>Aligned–Transverse Bookkeeping for Vectorized Physical Dynamics: Modal Structure, Closure, and Finite-Time Shear</h2><div class="by">Caleb Betts</div>
+  <div class="meta">Preprint · 2026-07-29 · <a href="https://doi.org/10.5281/zenodo.21681910" target="_blank" rel="noopener">doi.org/10.5281/zenodo.21681910</a></div>
+  <h3>Abstract</h3><p class="abs">The instantaneous state of a physical system does not always determine how that system will continue: the same configuration can lie on incompatible trajectories, and configurations that look far apart can share a single evolution. This note takes the evolution path, rather than the state, as the object to be organized. Given a vectorized state and a physically distinguished direction field, we split the evolution into a component aligned with that direction and a component transverse to it—the first governing continuation or change along that direction, the second reorientation across it. The projection is elementary and no new identity is claimed for it; the contribution is representational. A single aligned–transverse bookkeeping is shown to place modal decomposition, projection-based closure, finite-time propagators, and non-normal transient growth in one language, and to coincide, at each point, with the established treatment of those structures. Relative to the radial state direction, norm conservation is exactly equivalent to purely transverse evolution, and this elementary equivalence sorts the standard systems: conservative motion appears as transverse rotation or phase, dissipation as aligned contraction, and magnetic resonance as a nesting of the two. The non-normal case carries the main finite-time calculation. For a stable shear generator, whose spectrum reports only asymptotic decay, the finite-time aligned–transverse split places the transient shear transfer, for the canonical input, entirely in the component transverse to the initial-state direction and gives the exact accumulated exposure S = |κ|/α². The quantity does not replace pseudospectral or control-theoretic analysis; it supplies a physically interpretable finite-time measure of transverse shear within the chosen representation.</p>
+  <p class="status">A methods note. It claims no new identity; its contribution, in its own words, is representational.</p></div>
+  <div class="rest"><div class="sheet"><h3>The paper, section by section</h3><ol><li>States why a system&#x27;s state may not fix its continuation, and takes the path, not the state, as the object to organize.</li><li>Splits a vectorized evolution into a part aligned with a chosen direction and a part transverse to it.</li><li>Discusses how to choose that direction, and what each choice makes visible.</li><li>Reads closure, and the residual a closure leaves behind, in the same split.</li><li>Recovers standard structures in this language: modal decomposition, projection-based closure, finite-time propagators.</li><li>Treats non-normal generators: systems where every mode decays and yet the state can still grow sharply for a while, through shear across the chosen direction. This is the case the method is most useful for.</li></ol></div>
+  <div class="sheet uses"><h3>Where it could be useful</h3><ul><li>Early warning in power grids, where a system that looks stable can swing hard for a short time before settling.</li><li>Aircraft wing flutter and the onset of turbulence in pipes and over wings, where brief growth matters more than long-run stability.</li><li>Simpler, checkable reduced models for engineering simulations, with the error each simplification leaves behind made visible.</li></ul></div></div>
+</article><article>
+  <div class="sheet first"><h2>Global Regularity Of The Three-Dimensional Navier–Stokes Equations Via Localized Coupling Algebra And Branch Exhaustion</h2><div class="by">Caleb Betts</div>
+  <div class="meta">Preprint · 2026-05-22 · <a href="https://doi.org/10.5281/zenodo.20319508" target="_blank" rel="noopener">doi.org/10.5281/zenodo.20319508</a></div>
+  <h3>Abstract</h3><p class="abs">We introduce a localized coupling algebra for the three-dimensional incompressible Navier-Stokes equations. The primitive object is the operator coupling C_O[X] = (X · OX, X ∧ OX), associated with a state X and an equation-generated operator O. Under localization by a smooth cutoff, each coupling decomposes into an internal part and a coupled-boundary commutator. The finite family of operators generated by the evolution — pressure projection, strain reconstruction, diffusion, and the transport-diffusion commutator — closes within this decomposition. In vorticity variables ω = Ωn, the algebra produces a structural classification of hypothetical singular branches. The material turning coupling T = ω ∧ D_t ω governs the nonterminal regime, and the repeated-stretching channel S²ω cancels exactly in D_t T. Persistent terminal branches reduce to a one-channel geometry in which the transverse strain satisfies Ω²q + ν ∂_m(Ω²κ) = 0. Terminal transverse strain is therefore represented by boundary variation of angular curvature coupling. Every candidate singular branch is either nonpersistent, boundary-fed, curvature-suppressed, capacity-underfilled, admissible-feed transferred, or nonterminally exhausted. The coherent saturated alternative is routed through a capacity-curvature dichotomy, and infinite scale-refinement is closed by a persistence-normalized well-foundedness measure. Combining this structural exhaustion with the Beale-Kato-Majda vorticity continuation criterion gives global regularity. This manuscript was developed through an explicitly AI-assisted research workflow. The author used AI systems, assigned the working names &quot;Lyapunov,&quot; &quot;Mnemosyne,&quot; and &quot;Sora,&quot; for proof stress-testing, theoretical drafting, and LaTeX transcription.</p>
+  <p class="status">A global-regularity attempt. Unverified and not peer reviewed; offered for scrutiny.</p></div>
+  <div class="rest"><div class="sheet"><h3>The paper, section by section</h3><ol><li>Introduces the coupling C_O[X] = (X · OX, X ∧ OX) between a state and an operator from the equations, as the primitive object.</li><li>Localizes it with a smooth cutoff, so each coupling splits into an internal part and a boundary commutator, and shows the operators the evolution generates (pressure, strain reconstruction, diffusion, the transport–diffusion commutator) close in this split.</li><li>Rewrites vorticity in polar variables and derives its equations in those coordinates.</li><li>Lists every way a flow could in principle break down, and follows each one: most run out before anything breaks (through the material turning coupling), and what remains narrows to a single-channel geometry.</li><li>Derives a flux-variation identity for that terminal geometry, and treats persistence, coherence and capacity.</li><li>Assembles the branch exhaustion and curvature suppression into the global argument, closing with the Beale–Kato–Majda continuation criterion (appendices A–I).</li></ol></div>
+  <div class="sheet uses"><h3>Where it could be useful</h3><ul><li>Weather and climate simulation: knowing where a flow can and cannot sharpen tells a solver where it needs its finest resolution.</li><li>Blood flow through heart valves and stents, where intense local stretching of the flow damages cells.</li><li>Wind-farm layout and drag reduction on aircraft and ships, both governed by how vortices form and stretch.</li></ul></div></div>
+</article><article>
+  <div class="sheet first"><h2>Global Regularity of the 3D Navier–Stokes Equations via Geometric Curvature Entropy in Lagrangian Coordinates</h2><div class="by">Caleb Betts</div>
+  <div class="meta">Preprint · 2026-02-06 · <a href="https://doi.org/10.5281/zenodo.18501609" target="_blank" rel="noopener">doi.org/10.5281/zenodo.18501609</a></div>
+  <h3>Abstract</h3><p class="abs">We introduce a geometric formulation of the three-dimensional incompressible Navier-Stokes equations in Lagrangian coordinates based on the deformation gradient of the flow map. Using polar decomposition, we define a logarithmic strain variable capturing intrinsic curvature of fluid deformation. We construct a scale-invariant Lyapunov entropy functional measuring geometric distortion and derive a closed entropy dissipation inequality driven by viscosity. Fundamental Lie-algebraic cancellations eliminate vortex stretching as a source of curvature blow-up. We prove that bounded geometric entropy is equivalent to classical critical regularity criteria and show that entropy dissipation obstructs finite-time singularity formation. The argument extends to suitable weak solutions via lower semicontinuity. This establishes global regularity for three-dimensional incompressible Navier-Stokes flows. This manuscript was developed through an explicitly AI-assisted research workflow. The author used AI systems, assigned the working names &quot;Lyapunov,&quot; &quot;Mnemosyne,&quot; and &quot;Sora,&quot; for proof stress-testing, theoretical drafting, and LaTeX transcription.</p>
+  <p class="status">A global-regularity attempt. Unverified and not peer reviewed; written with AI assistance, as its abstract states.</p></div>
+  <div class="rest"><div class="sheet"><h3>The paper, section by section</h3><ol><li>Sets out the regularity problem and the limits of estimates built on velocity gradients, and proposes working with the geometry of deformation instead.</li><li>Moves to Lagrangian coordinates: the flow map, its deformation gradient and the polar decomposition into rotation and stretch.</li><li>Defines a logarithmic strain variable and a scale-invariant geometric entropy built from it.</li><li>Derives the exact evolution of that strain variable along the flow.</li><li>Computes how that entropy changes term by term. The central claim is here: the term for vortex stretching, the usual suspect in blow-up, cancels exactly, leaving viscosity to dissipate the distortion.</li><li>Argues blow-up obstruction, equivalence with classical regularity criteria and extension to weak solutions, with Sobolev-space appendices.</li></ol></div>
+  <div class="sheet uses"><h3>Where it could be useful</h3><ul><li>Cooling design for chips and reactors, where how a fluid stretches and folds decides how well it carries heat away.</li><li>Mixing in pharmaceutical and food processing, which depends on the same stretching.</li><li>Tracking how oil spills and ocean plastics spread, by following each parcel of water.</li></ul></div></div>
+</article><article>
+  <div class="sheet first"><h2>Complex Fractal Causology: The Stochastic Variational Foundations of Universal Structure</h2><div class="by">Caleb Betts</div>
+  <div class="meta">Preprint · 2026-02-03 · <a href="https://doi.org/10.5281/zenodo.18475149" target="_blank" rel="noopener">doi.org/10.5281/zenodo.18475149</a></div>
+  <h3>Abstract</h3><p class="abs">This paper establishes a unified mathematical framework for the emergence of stable, law-like dynamics across arbitrary informational domains. By deriving fundamental physical principles — including classical mechanics, quantum mechanics, and general relativity — from five minimal informational axioms, we demonstrate that structure is not a postulated property of matter, but a necessary geometric consequence of stochastic sampling under stability constraints. We define Sampling-Time Equivalence as the generator of temporal progression and utilize the Universal Emergence Theorem to show that physics, biology, and computation represent formally equivalent regimes of a single informational geometry. The framework utilizes large deviation theory and renormalization group flow to prove that macroscopic laws appear as stable fixed points of microscopic stochasticity. We show that the Fisher information metric naturally induces the Riemannian curvature of these manifolds, providing a rigorous foundation for gravity and gauge interactions as geometric consequences of informational consistency. By shifting the ontological focus from substance to stability, this work reveals that reality is effectively defined by what persists under perturbation across a curved informational manifold. This manuscript was developed through an explicitly AI-assisted research workflow. The author used AI systems, assigned the working names &quot;Lyapunov,&quot; &quot;Mnemosyne,&quot; and &quot;Sora,&quot; for proof stress-testing, theoretical drafting, and LaTeX transcription.</p>
+  <p class="status">A theoretical framework. Its arguments are proposals, not established results.</p></div>
+  <div class="rest"><div class="sheet"><h3>The paper, section by section</h3><ol><li>Starts from five minimal informational axioms and treats structure as what stable sampling leaves behind.</li><li>Defines Sampling–Time Equivalence as the generator of time.</li><li>States a Universal Emergence Theorem placing physics, biology and computation as regimes of one informational geometry.</li><li>Uses large deviation theory and renormalization-group flow to treat macroscopic laws as fixed points of microscopic noise.</li><li>Lets the Fisher information metric induce curvature, as a route toward gravity and gauge interactions.</li></ol></div>
+  <div class="sheet uses"><h3>Where it could be useful</h3><ul><li>Solar cells and photosynthesis: how captured energy organizes itself out of thermal noise into usable, ordered flow.</li><li>Self-assembling materials, where stable structure emerges from random molecular motion.</li><li>Medical and biological data: telling when a noisy measured process has settled into a stable pattern.</li></ul></div></div>
+</article><article>
+  <div class="sheet first"><h2>Complex Fractal Causology: A Perturbation Theory Solution to Navier-Stokes Turbulence</h2><div class="by">Caleb Betts</div>
+  <div class="meta">Preprint · 2026-01-28 · <a href="https://doi.org/10.5281/zenodo.18406739" target="_blank" rel="noopener">doi.org/10.5281/zenodo.18406739</a></div>
+  <h3>Abstract</h3><p class="abs">We present Complex Fractal Causology (CFC), a framework for analyzing dynamic systems through perturbation theory applied to complex state spaces. Traditional approaches treat observable variables (velocity, position) and latent variables (pressure, vorticity) as separate entities. CFC unifies them as complex vectors Z = R + iI, where perturbations manifest as rotations of the imaginary component into the real plane — a mechanism we term Kakeya rotation. The introduction of a third spatial dimension serves as a null space buffer, preventing destructive interference and allowing complex conjugate components to evolve without collapse. We demonstrate this framework&#x27;s validity for Navier-Stokes turbulence: what appears as chaotic behavior in real space is revealed as ordered rotational perturbations in complex velocity fields. The fractal nature of these patterns — scale-invariance across Reynolds numbers — suggests CFC captures organizational principles of fluid dynamics. This work establishes theoretical foundation for analytical solution to the Navier-Stokes equations.</p>
+  <p class="status">An early framework paper. Its claims are programmatic; the analytical solution it points toward is not given here.</p></div>
+  <div class="rest"><div class="sheet"><h3>The paper, section by section</h3><ol><li>Frames the Navier–Stokes problem and the limits of computation.</li><li>Writes observed and latent variables together as complex vectors Z = R + iI, and argues why three dimensions are needed.</li><li>Gives a rotation operator for the complex equations, with Navier slip as a geometric boundary condition.</li><li>Reads turbulence as ordered rotational perturbation and reinterprets the energy cascade.</li><li>Compares analytical with numerical and neural approaches, and closes with predictions and future work.</li></ol></div>
+  <div class="sheet uses"><h3>Where it could be useful</h3><ul><li>Reading a hidden quantity from a visible one, such as estimating pressure inside blood vessels from flow imaging, without a catheter.</li><li>Finding ordered, rotating structure inside turbulence, for wind turbines and combustion engines.</li></ul></div></div>
+</article>
+<a class="back" href="../entrance/index.html">Back to the entrance</a><a class="back" href="../timeline/index.html">The timeline</a>
+</main>
+<script src="../water.js"></script>
+<script>Water({ host: document.body, axis: "y", deep: true, float: ".sheet", pond: "article", ink: "h1", words: ".back" });
+</script></body></html>

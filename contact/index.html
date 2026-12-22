@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign Architecture: Contact</title><meta name="description" content="Caleb Betts: independent research in fluid dynamics, market structure and game engines."><meta property="og:type" content="website"><meta property="og:site_name" content="Sovereign Architecture"><meta property="og:title" content="Sovereign Architecture: Contact"><meta property="og:description" content="Caleb Betts: independent research in fluid dynamics, market structure and game engines."><meta property="og:url" content="https://sa-guh.github.io/contact/"><meta property="og:image" content="https://sa-guh.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root {
+  --ink:#2C2A28;
+  --muted:#8B857D;
+  --wall:#FCFCFB;
+  --line:rgba(44,42,40,.06);
+  --edge:#E4E0D9;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--wall);
+  color: var(--ink);
+  font-family:
+    Montserrat,
+    -apple-system,
+    "Helvetica Neue",
+    sans-serif;
+}
+html {
+  background: var(--wall);
+}
+body {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      var(--line) 1px,
+      transparent 1px);
+  background-size: 36px 36px;
+}
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 18vh 28px 80px;
+}
+h1 {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-weight: 500;
+  font-size: 40px;
+  letter-spacing: .4px;
+  margin: 0 0 10px;
+}
+p.lede {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5E5953;
+  margin: 0 0 34px;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--edge);
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+li[hidden] {
+  display: none;
+}
+li span {
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+li a {
+  font-size: 13.5px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44, 42, 40, .25);
+  padding-bottom: 1px;
+}
+li a:hover {
+  border-bottom-color: var(--ink);
+}
+.back {
+  position: fixed;
+  left: 28px;
+  bottom: 22px;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44, 42, 40, .3);
+  padding-bottom: 2px;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Caleb Betts</h1>
+  <p class="lede">Independent research in fluid dynamics, market structure and game engines. The rooms in this gallery are shown live on request.</p>
+  <ul>
+    <li id="mail" hidden><span>Email</span><a></a></li>
+    <li><span>ORCID</span><a href="https://orcid.org/0009-0003-7223-1262">0009-0003-7223-1262</a></li>
+    <li><span>GitHub</span><a href="https://github.com/Sa-guh">github.com/Sa-guh</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/calebbetts/">linkedin.com/in/calebbetts</a></li>
+  </ul>
+</main>
+<a class="back" href="../entrance/index.html">Back to the entrance</a>
+<script>const CONTACT = { user: "caleb7844", domain: "gmail.com", linkedin: "" };
+if (CONTACT.user && CONTACT.domain) {
+  const li = document.getElementById("mail"), a = li.querySelector("a"), m = CONTACT.user + "@" + CONTACT.domain;
+  a.href = "mailto:" + m;
+  a.textContent = m;
+  li.hidden = false;
+}
+if (CONTACT.linkedin) {
+  const li = document.getElementById("linkedin"), a = li.querySelector("a");
+  a.href = CONTACT.linkedin;
+  a.textContent = CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  li.hidden = false;
+}
+</script>
+</body>
+</html>
