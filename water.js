@@ -1,4 +1,4 @@
-function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", pond = "", deep = false }) {
+function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", pond = "", deep = false, depth = null, feel = 1, tone = {}, laid = null, plaid = false, clear = "", wander = false }) {
   const H = 9, LINE = 36, STEP = 12, MARGIN = 4 * LINE;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, TOUCH = matchMedia("(pointer:coarse)").matches;
   const X = axis === "x", $ = (s) => s ? [...host.querySelectorAll(s)] : [];
@@ -127,10 +127,13 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
   const at = (clientX, clientY) => [clientX - bx0 - (X ? O * LINE : 0), clientY - by0 - (X ? 0 : O * LINE)];
   let hand = null;
   const put = (x, y, touch) => {
-    hand ? (hand.x = x, hand.y = y) : hand = { x, y, touch, px: null };
+    hand ? (hand.x = x, hand.y = y) : hand = { x, y, sx: x, sy: y, touch, px: null };
   };
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "touch") put(e.clientX, e.clientY, false);
+  }, { passive: true });
+  addEventListener("pointerover", (e) => {
+    if (e.target.tagName === "IFRAME" && hand && !hand.touch) hand = null;
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => {
     if (hand && !hand.touch) hand = null;
@@ -143,28 +146,42 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
     if (e.touches.length === 1) put(e.touches[0].clientX, e.touches[0].clientY, true);
   }, { passive: true });
   for (const k of ["touchend", "touchcancel"]) addEventListener(k, () => hand = null, { passive: true });
-  function stir() {
+  function stir(dt) {
     if (!hand) return;
-    const wx = hand.touch ? hand.x : hand.x - bx0, wy = hand.touch ? hand.y : hand.y - by0;
+    const e_ = 1 - Math.exp(-dt / 0.05);
+    hand.sx += (hand.x - hand.sx) * e_;
+    hand.sy += (hand.y - hand.sy) * e_;
+    const wx = hand.touch ? hand.sx : hand.sx - bx0, wy = hand.touch ? hand.sy : hand.sy - by0;
     if (hand.px !== null) {
       const dx = wx - hand.px, dy = wy - hand.py, L = Math.hypot(dx, dy);
-      if (L > 0.5 && L < 500) {
+      if (L > 0.15 && L < 500) {
         awake = true;
-        for (const B of blocks) if (B.r && !B.up && hand.x > B.r.left - 50 && hand.x < B.r.right + 50 && hand.y > B.r.top - 50 && hand.y < B.r.bottom + 50)
+        for (const B of blocks) if (B.r && !B.up && hand.sx > B.r.left - 50 && hand.sx < B.r.right + 50 && hand.sy > B.r.top - 50 && hand.sy < B.r.bottom + 50)
           for (const q of B.words) {
-            const ax2 = B.r.left + q.ox + q.x - hand.x, ay2 = B.r.top + q.oy + q.y - hand.y, d = Math.hypot(ax2, ay2) || 1;
+            const ax2 = B.r.left + q.ox + q.x - hand.sx, ay2 = B.r.top + q.oy + q.y - hand.sy, d = Math.hypot(ax2, ay2) || 1;
             if (d > 48 || q.el.parentNode.className === "ww") continue;
             const s = (1 - d / 48) * Math.min(L, 40) * 2.2;
             q.kx = Math.max(-150, Math.min(150, q.kx + ax2 / d * s + dx / L * s * 0.5));
             q.ky = Math.max(-150, Math.min(150, q.ky + ay2 / d * s + dy / L * s * 0.5));
           }
-        for (const b of bodies) if (b.float && b.live && Math.abs(hand.x - b.cx) < b.bw / 2 && Math.abs(hand.y - b.cy) < b.bh / 2)
-          b.w += (hand.touch ? 0.55 : 1.1) * ((hand.x - b.cx) * dy - Math.max(-260, Math.min(260, hand.y - b.cy)) * dx) / (b.bw * b.bw / 4 + Math.min(b.bh, 520) ** 2 / 4);
-        const [ax, ay] = at(hand.x, hand.y), n = Math.max(1, Math.ceil(L / (2 * H))), R = 4;
+        for (const b of bodies) if (b.roam && b.live && !b.held && b.up > 0.5) {
+          const rx = hand.sx - b.cx, ry = hand.sy - b.cy, d = Math.hypot(Math.max(Math.abs(rx) - b.bw / 2, 0), Math.max(Math.abs(ry) - b.bh / 2, 0));
+          if (d > 90) continue;
+          const g = 3.4 * (1 - d / 90), v02 = Math.hypot(b.vx, b.vy);
+          b.vx += dx * g;
+          b.vy += dy * g;
+          const v1 = Math.hypot(b.vx, b.vy), f = v1 > 210 && v1 > v02 ? Math.max(210, v02) / v1 : 1;
+          b.vx *= f;
+          b.vy *= f;
+          b.w += 2 * g * (rx * dy - ry * dx) / (b.bw * b.bw / 4 + b.bh * b.bh / 4);
+        }
+        for (const b of bodies) if (b.float && !b.roam && b.live && Math.abs(hand.sx - b.cx) < b.bw / 2 && Math.abs(hand.sy - b.cy) < b.bh / 2)
+          b.w += (hand.touch ? 0.55 : 1.1) * ((hand.sx - b.cx) * dy - Math.max(-260, Math.min(260, hand.sy - b.cy)) * dx) / (b.bw * b.bw / 4 + Math.min(b.bh, 520) ** 2 / 4);
+        const [ax, ay] = at(hand.sx, hand.sy), go = feel * (sun_ && sun_.length === S ? 1 + 0.7 * Math.max(0, sample(sun_, ax, ay)) : 1), n = Math.max(1, Math.ceil(L / (2 * H))), R = 4;
         for (let s = 0; s < n; s++) {
           const f = (s + 0.5) / n - 1, ci = (ax + dx * f) / H + 0.5, cj = (ay + dy * f) / H + 0.5;
           for (let j = Math.max(1, cj - R | 0); j <= Math.min(M, cj + R | 0); j++) for (let i = Math.max(1, ci - R | 0); i <= Math.min(N, ci + R | 0); i++) {
-            const g = Math.exp(-((i - ci) ** 2 + (j - cj) ** 2) / 6) * 9 / H / n, k = IX(i, j);
+            const g = Math.exp(-((i - ci) ** 2 + (j - cj) ** 2) / 6) * 9 / H / n * go, k = IX(i, j);
             u[k] += dx * g;
             v[k] += dy * g;
           }
@@ -177,7 +194,7 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
   const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), near = new Set();
   const see = new IntersectionObserver((es) => {
     for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target);
-  }, { rootMargin: "160px" });
+  }, { rootMargin: wander ? "460px" : "160px" });
   const bodies = [...$(hung).map((el) => ({ el })), ...$(float).map((el) => ({
     el,
     float: true,
@@ -198,6 +215,61 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
   for (const b of bodies) see.observe(b.el);
   const K0 = 0.95 ** 2, MASS = 0.7, TILT = 0.14;
   let clock = 0, sv = 0, last0 = null;
+  function roam(b, dt) {
+    const s = W < 760 ? 0.45 : 1, c = 1 - Math.exp(-dt * 0.75), T = 0.042, tx = s * (30 * Math.sin(TAU * clock / b.px + b.fx) + 7 * Math.sin(TAU * clock / 6.3 + b.fy)), ty = s * (21 * Math.sin(TAU * clock / b.py + b.fy) + 6 * Math.sin(TAU * clock / 5.1 + b.fx)), ta = T * s * (0.42 * Math.sin(TAU * clock / b.pa + b.fa) + 0.14 * Math.sin(TAU * clock * 2.7 / b.pa + b.fx));
+    b.up += ((b.under ? 0 : 1) - b.up) * (1 - Math.exp(-dt / 0.5));
+    b.el.shade = b.up;
+    b.rest += ((b.busy && !b.held ? 1 : 0) - b.rest) * (1 - Math.exp(-dt / 0.35));
+    if (b.held && !b.held.firm) {
+      b.grip = b.held;
+      const w = 2.6, m = 430;
+      b.vx += (w * w * (b.held.x - b.x) - 2 * w * b.vx) * dt;
+      b.vy += (w * w * (b.held.y - b.y) - 2 * w * b.vy) * dt;
+      const f = Math.min(1, m / (Math.hypot(b.vx, b.vy) || 1));
+      b.vx *= f;
+      b.vy *= f;
+    } else if (b.held) {
+      const k = 1 - Math.exp(-dt / 0.09), g = b.grip || b.held;
+      b.vx += ((b.held.x - g.x) / dt - b.vx) * k;
+      b.vy += ((b.held.y - g.y) / dt - b.vy) * k;
+      b.grip = b.held;
+      b.x = b.held.x - b.vx * dt;
+      b.y = b.held.y - b.vy * dt;
+    } else if (b.grip) {
+      b.grip = null;
+      const f = Math.min(1, 150 / (Math.hypot(b.vx, b.vy) || 1));
+      b.vx *= f;
+      b.vy *= f;
+    }
+    if (!b.held) {
+      const e = 1 - b.rest, r_ = c + (1 - c) * (1 - Math.exp(-dt * 6 * b.rest));
+      b.vx += 0.34 * e * (tx - b.x) * dt - b.vx * r_;
+      b.vy += 0.34 * e * (ty - b.y) * dt - b.vy * r_;
+    }
+    b.vx = Math.max(-2600, Math.min(2600, b.vx));
+    b.vy = Math.max(-2600, Math.min(2600, b.vy));
+    b.w += (3.4 + 6 * b.rest) * (ta * (1 - b.rest) - b.a) * (1 + 1.5 * (b.a / T) ** 2) * dt - b.w * (c + b.rest * 4 * dt);
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    b.a += b.w * dt;
+    for (const [q, w, L] of [["x", "vx", W / 2], ["y", "vy", innerHeight / 2], ["a", "w", T]]) if (Math.abs(b[q]) > L) {
+      b[q] = Math.sign(b[q]) * L;
+      if (b[w] * b[q] > 0) b[w] *= -0.3;
+    }
+  }
+  function add(el, o = {}) {
+    const b = { el, float: true, x: 0, y: 0, a: 0, vx: 0, vy: 0, w: 0, lag: 1, up: 0, rest: 0, px: rnd(13, 17), py: rnd(10, 13), pa: rnd(8, 11), fx: rnd(0, TAU), fy: rnd(0, TAU), fa: rnd(0, TAU), ...o };
+    bodies.push(b);
+    see.observe(el);
+    awake = true;
+    return b;
+  }
+  function drop(b) {
+    const i = bodies.indexOf(b);
+    if (i >= 0) bodies.splice(i, 1);
+    see.unobserve(b.el);
+    near.delete(b.el);
+  }
   function moor(b, dt) {
     const narrow = W < 760, Lx = narrow ? 7 : 24, Ly = narrow ? 8 : 11, c = 1 - Math.exp(-dt * 0.9);
     const tx = Lx * 0.3 * Math.sin(TAU * clock / b.px + b.fx), ty = Ly * 0.42 * Math.sin(TAU * clock / b.py + b.fy), T = Math.min(narrow ? TILT * 0.6 : TILT, (narrow ? 34 : 76) / (b.bh / 2), X ? 30 / (b.bw / 2) : 1), ta = T * (0.2 * Math.sin(TAU * clock / b.pa + b.fa) + 0.09 * Math.sin(TAU * clock * 2.7 / b.pa + b.fx));
@@ -223,6 +295,7 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
     if (b.vx || b.vy) awake = true;
   }
   function hold(b, dt) {
+    if (b.roam && b.up < 0.5) return;
     const [bx, by] = at(b.cx, b.cy), i0 = Math.max(1, Math.ceil((bx - b.bw / 2) / H + 0.5)), i1 = Math.min(N, Math.floor((bx + b.bw / 2) / H + 0.5)), j0 = Math.max(1, Math.ceil((by - b.bh / 2) / H + 0.5)), j1 = Math.min(M, Math.floor((by + b.bh / 2) / H + 0.5));
     const k = 1 - Math.exp(-dt / 0.1), Ux = (b.vx || 0) / H, Uy = (b.vy || 0) / H, w = b.w || 0, ci = bx / H + 0.5, cj = by / H + 0.5;
     let fx = 0, fy = 0, tq = 0;
@@ -236,9 +309,10 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
     }
     if (!b.float) return;
     const n = b.bw * b.bh / (H * H), I = n * (b.bw * b.bw + b.bh * b.bh) / (12 * H * H);
-    b.vx -= fx * H / (n * MASS);
-    b.vy -= fy * H / (n * MASS);
-    b.w -= tq * 3 / (I * MASS);
+    const ms = b.roam ? 7 : MASS;
+    b.vx -= fx * H / (n * ms);
+    b.vy -= fy * H / (n * ms);
+    b.w -= tq * 3 / (I * ms);
   }
   const blocks = [];
   function split(el) {
@@ -322,7 +396,7 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
   function sow() {
     const fresh = $(pond).filter((el) => near.has(el) && !sown.has(el) && [...el.querySelectorAll("img")].every((i) => i.complete));
     if (!fresh.length) return;
-    const text = $(words).map((e) => e.getBoundingClientRect()), solid = bodies.map((b) => b.el.getBoundingClientRect()), small = W < 760;
+    const text = [...$(words), ...$(clear)].map((e) => e.getBoundingClientRect()), solid = bodies.map((b) => b.el.getBoundingClientRect()), small = W < 760;
     const far = (r, x, y) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
     const open = (x, y, R, gap) => text.every((r) => far(r, x, y) > R * 1.12) && solid.every((r) => far(r, x, y) > gap) && plants.every((q) => q.x === null || Math.hypot(q.x + bx0 - x, q.y + by0 - y) > (q.R + R) * 0.8);
     for (const el of fresh) {
@@ -373,10 +447,33 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
     }
     plants.sort((a, b) => (a.kind === "flower") - (b.kind === "flower"));
   }
+  function resettle() {
+    const text = [...$(words), ...$(clear)].map((e) => e.getBoundingClientRect()), solid = bodies.map((b) => b.el.getBoundingClientRect()), box = new Map(), set = [];
+    const far = (r, x, y) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+    for (const q of [...plants].sort((a, b) => (b.kind === "flower") - (a.kind === "flower"))) {
+      let r = box.get(q.el);
+      if (!r) box.set(q.el, r = q.el.getBoundingClientRect());
+      if (!r.width || !r.height) continue;
+      const x = r.left + q.fx * r.width, y = r.top + q.fy * r.height, ok = (x2, y2) => text.every((t) => far(t, x2, y2) > q.R * 1.12) && solid.every((t) => far(t, x2, y2) > (q.kind === "flower" ? 10 : 0)) && set.every((o) => Math.hypot(o.x - x2, o.y - y2) > (o.R + q.R) * 0.8);
+      let hit = ok(x, y) ? [x, y] : null;
+      for (let k = 1; !hit && k < 90; k++) {
+        const a = k * 2.39996 + q.ph, d = 26 * Math.sqrt(k), X_ = x + d * Math.cos(a), Y_ = y + d * Math.sin(a);
+        if ((X || X_ > 0 && X_ < W) && (!X || Y_ > wr.top + 20 && Y_ < wr.top + Hh - 20) && ok(X_, Y_)) hit = [X_, Y_];
+      }
+      q.lx = null;
+      q.gone = !hit;
+      if (hit) {
+        q.fx = (hit[0] - r.left) / r.width;
+        q.fy = (hit[1] - r.top) / r.height;
+        set.push({ x: hit[0], y: hit[1], R: q.R });
+      }
+    }
+  }
   function drift(dt) {
     if (pond) sow();
     const rects = new Map();
     let any = false;
+    const signs = wander ? [...$(words), ...$(ink)].map((e) => e.getBoundingClientRect()) : [], out = wander && wander !== "room" ? 170 + Math.min(W, Hh) * 0.3 : 130, room = wander === "room";
     for (const q of plants) {
       if (!near.has(q.el)) {
         q.x = q.lx = null;
@@ -385,29 +482,63 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
       let r = rects.get(q.el);
       if (!r) rects.set(q.el, r = q.el.getBoundingClientRect());
       const hx = r.left + q.fx * r.width - bx0, hy = r.top + q.fy * r.height - by0;
-      q.on = X ? Math.abs(hx + bx0 - W / 2) < W / 2 + 130 : Math.abs(hy + by0 - Hh / 2) < Hh / 2 + 130;
+      q.on = X ? Math.abs(hx + bx0 - W / 2) < W / 2 + out : Math.abs(hy + by0 - Hh / 2) < Hh / 2 + out;
       if (!q.on) {
         q.x = q.lx = null;
         continue;
       }
       any = true;
-      if (q.x === null || Math.hypot(q.x - hx, q.y - hy) > 320) {
+      if (q.x === null) {
         q.x = hx;
         q.y = hy;
         q.vx = q.vy = 0;
       }
       if (still) {
         q.o = q.full || 1;
+        q.f = q.gone ? 0 : 1;
         continue;
       }
       if (q.lx !== null) {
-        q.x += (hx - q.lx) * 0.72;
-        q.y += (hy - q.ly) * 0.72;
+        const g = wander ? 0.88 : 0.72;
+        q.x += (hx - q.lx) * g;
+        q.y += (hy - q.ly) * g;
       }
       q.lx = hx;
       q.ly = hy;
       const px = q.x - (X ? O * LINE : 0), py = q.y - (X ? 0 : O * LINE), uc = sample(u, px, py) * H, vc = sample(v, px, py) * H, om = (sample(v, px + H, py) - sample(v, px - H, py) - sample(u, px, py + H) + sample(u, px, py - H)) / 2;
-      const kd = 1 - Math.exp(-dt / 0.22), sway = 2.2 * Math.sin(TAU * clock / q.pr + q.ph), d = Math.hypot(hx - q.x, hy - q.y), k = 0.55 * (1 + (d / 60) ** 2), ax = (uc - q.vx) * kd, ay = (vc - q.vy) * kd;
+      const kd = 1 - Math.exp(-dt / 0.22), sway = 2.2 * Math.sin(TAU * clock / q.pr + q.ph), d = Math.hypot(hx - q.x, hy - q.y), k = wander ? 0.16 : Math.min(0.55 * (1 + (d / 60) ** 2), 1500 / (d + 1)), ax = (uc - q.vx) * kd, ay = (vc - q.vy) * kd;
+      if (wander) {
+        const g = Math.min(W, Hh) * 0.3, t = TAU * clock / (q.pr * 13), X_ = q.x + bx0, Y_ = q.y + by0;
+        let gx = k * g * Math.sin(t + q.ph), gy = k * g * Math.sin(t * 0.77 + q.ph * 2.3);
+        if (room || !X) gx += 1.2 * (Math.max(0, q.R * 0.4 - X_) - Math.max(0, X_ - W + q.R * 0.4));
+        if (room || X) gy += 1.2 * (Math.max(0, q.R * 0.4 - Y_) - Math.max(0, Y_ - innerHeight + q.R * 0.4));
+        for (const o of plants) if (o !== q && o.x !== null) {
+          const dx = q.x - o.x, dy = q.y - o.y, m = (q.R + o.R) * 0.84, e = Math.hypot(dx, dy) || 1;
+          if (e < m) {
+            gx += dx / e * (m - e) * 1.1;
+            gy += dy / e * (m - e) * 1.1;
+          }
+        }
+        for (const s of signs) {
+          const cx_ = Math.max(s.left, Math.min(X_, s.right)), cy_ = Math.max(s.top, Math.min(Y_, s.bottom)), dx = X_ - cx_, dy = Y_ - cy_, e = Math.hypot(dx, dy);
+          if (e < q.R) {
+            const f = (q.R - e) * 1.1;
+            gx += (e ? dx / e : 1) * f;
+            gy += (e ? dy / e : 1) * f;
+          }
+        }
+        if (!room) {
+          for (const b of bodies) if (b.live) {
+            const dx = X_ - b.cx, dy = Y_ - b.cy, ix = b.bw / 2 + q.R * 0.5 - Math.abs(dx), iy = b.bh / 2 + q.R * 0.5 - Math.abs(dy);
+            if (ix > 0 && iy > 0) {
+              if (ix < iy) gx += (dx < 0 ? -1 : 1) * 34;
+              else gy += (dy < 0 ? -1 : 1) * 34;
+            }
+          }
+        }
+        q.vx += gx * dt;
+        q.vy += gy * dt;
+      }
       q.vx += ax + (k * (hx - q.x) + sway) * dt;
       q.vy += ay + (k * (hy - q.y) + sway * 0.6) * dt;
       q.x += q.vx * dt;
@@ -418,6 +549,7 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
       q.vb += (ax * 0.055 / dt * 0.12 - 9 * q.rb - 1.7 * q.vb) * dt;
       q.ra = Math.max(-0.6, Math.min(0.6, q.ra + q.va * dt));
       q.rb = Math.max(-0.6, Math.min(0.6, q.rb + q.vb * dt));
+      q.f = (q.f ?? 1) + ((q.gone ? 0 : 1) - (q.f ?? 1)) * (1 - Math.exp(-dt / 0.45));
       if (q.kind === "flower") {
         const to = Math.min(1.12, q.full + 0.05 * Math.sin(TAU * clock / (q.pr * 1.6) + q.ph) + Math.min(0.2, Math.hypot(uc, vc) * 16e-4));
         q.vo += (2.6 * (to - q.o) - 2.4 * q.vo) * dt;
@@ -477,7 +609,7 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
       gx_.globalCompositeOperation = "multiply";
       glass = gx_;
       for (const q of plants) if (q.on && q.x !== null && near.has(q.el)) {
-        gx_.globalAlpha = Math.max(0, Math.min(1, q.o * 1.4));
+        gx_.globalAlpha = Math.max(0, Math.min(1, q.o * 1.4)) * (q.f ?? 1);
         bloomDraw(q);
       }
       glass = null;
@@ -573,8 +705,8 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
     }
     for (const p2 of L) {
       if (p2.pod) {
-        const top = V(0, 0, 0.2), ring = Array.from({ length: 6 }, (_, i) => V(0.13 * Math.cos(i * TAU / 6), 0.13 * Math.sin(i * TAU / 6), 0.08));
-        ring.forEach((a, i) => facet([top, a, ring[(i + 1) % 6]], [190, 156, 84], 0.92, 0.3));
+        const top = V(0, 0, 0.2), ring2 = Array.from({ length: 6 }, (_, i) => V(0.13 * Math.cos(i * TAU / 6), 0.13 * Math.sin(i * TAU / 6), 0.08));
+        ring2.forEach((a, i) => facet([top, a, ring2[(i + 1) % 6]], [190, 156, 84], 0.92, 0.3));
         continue;
       }
       p2.out.forEach((a, i) => facet([a, p2.out[(i + 1) % 6], p2.mid], p2.col, 0.84));
@@ -763,19 +895,33 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
   }
   let h = null, hv, li, lc, lx;
   const DEEP = 46, LX = 0.42, LY = 0.78, SOFT = 15;
+  const FRINGE = 4, bend = (n) => 1 - 1 / n, INDEX = [1.331, 1.335, 1.343].map((n) => 1 + FRINGE * (bend(n) / bend(1.335) - 1)), DRINK = [1.1, 1, 0.93];
+  const SWELL = [[210, 0.35, 0.3], [163, 1.52, 0.3], [131, 2.45, 0.27], [109, 0.95, 0.25], [92, 2.02, 0.22], [151, 2.95, 0.24]].map(([len, dir, b], i) => {
+    const k = Math.PI * 2 / len;
+    return { kx: k * Math.cos(dir), ky: k * Math.sin(dir), w: 3.3 * Math.sqrt(k) * (i % 2 ? 1 : -1), ph: i * 1.7, b, dx: b / k * Math.cos(dir), dy: b / k * Math.sin(dir), xx: b * Math.cos(dir) ** 2, yy: b * Math.sin(dir) ** 2, xy: b * Math.cos(dir) * Math.sin(dir) };
+  });
+  const SIN = Float32Array.from({ length: 1024 }, (_, i) => Math.sin(i / 1024 * Math.PI * 2)), TO = 1024 / (Math.PI * 2), sin_ = (a) => SIN[a * TO & 1023], cos_ = (a) => SIN[a * TO + 256 & 1023];
+  const FLOOR = 2.4, HELD = 0.1;
+  let sx_ = null, sy_ = null, sun_ = null, dp_ = null, dn = 0;
   const rgb = (s) => {
     const m = /^#(..)(..)(..)$/.exec((s || "").trim());
     return m ? m.slice(1).map((q) => parseInt(q, 16)) : [44, 42, 40];
   };
   function waves(dt) {
     const w = N + 2, n = 2, d = dt / n, c2 = 24 * 24;
-    for (let k = 0; k < S; k++) hv[k] += Math.max(-2, Math.min(2, div[k])) * dt * 34;
+    for (let k = 0; k < S; k++) hv[k] += 2 * Math.tanh(div[k] / 2) * dt * 34;
     for (let q = 0; q < n; q++) {
       for (let j = 1; j <= M; j++) for (let i = 1, k = 1 + w * j; i <= N; i++, k++) hv[k] += d * (c2 * (h[k - 1] + h[k + 1] + h[k - w] + h[k + w] - 4 * h[k]) * 0.25 - 1.5 * hv[k] - 5 * h[k]);
       for (let k = 0; k < S; k++) h[k] += d * hv[k];
       bnd(0, h);
     }
   }
+  const glow = (e, tr, qd, lp) => {
+    let j = 1 + e * tr + e * e * qd;
+    if (j < 0) j = -j;
+    const c = lp + ((j < 0.3125 ? 3.2 : 1 / j) - 1) * 0.62;
+    return c < -1 ? -1 : c > 1.6 ? 1.6 : c;
+  };
   function light() {
     if (!deep) return;
     if (!h || h.length !== S) {
@@ -786,46 +932,92 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
       lc.height = M;
       lx = lc.getContext("2d");
       li = lx.createImageData(N, M);
+      sx_ = new Float32Array(S);
+      sy_ = new Float32Array(S);
+      sun_ = new Float32Array(S);
+      dp_ = new Float32Array(S).fill(1);
+      dn = 0;
     }
-    const w = N + 2, D = li.data, T = clock, base = 0.055, B = [];
+    const w = N + 2, D = li.data, T = clock, base = tone.shade ?? 0.064, drink = tone.drink ?? DRINK, gold = tone.sun ?? 0, wash = tone.wash ?? 0, dark = tone.ink ?? [40, 44, 50], B = [], fall = tone.fall ?? DEEP, soft = tone.soft ?? SOFT, cast = tone.cast ?? 0.25;
+    if (depth && dn++ % 6 === 0) {
+      const f = depth(at, T);
+      for (let j = 1; j <= M; j++) for (let i = 1; i <= N; i++) dp_[i + w * j] = f((i - 0.5) * H, (j - 0.5) * H);
+    }
     for (const b of bodies) if (b.live) {
       const [x, y] = at(b.cx, b.cy), a = b.a || 0;
       b.tint ??= rgb(getComputedStyle(b.el).getPropertyValue("--lit"));
-      B.push([x, y, Math.cos(a), Math.sin(a), b.bw / 2, b.bh / 2, b.tint]);
+      B.push([x, y, Math.cos(a), Math.sin(a), b.bw / 2, b.bh / 2, b.tint, b.el.shade ?? 1]);
     }
+    for (const q of SWELL) q.at = q.w * T + q.ph;
     for (let j = 1, z = 0; j <= M; j++) for (let i = 1; i <= N; i++, z += 4) {
       const k = i + w * j, X0 = (i - 0.5) * H, Y0 = (j - 0.5) * H, gx = X0 + (X ? O || 0 : 0) * LINE, gy = Y0 + (X ? 0 : O || 0) * LINE;
-      const wx = gx + 22 * Math.sin(gy * 0.017 + T * 0.31), wy = gy + 22 * Math.sin(gx * 0.014 - T * 0.27);
-      const e1 = Math.sin(wx * 0.021 + wy * 0.011 + T * 0.42), e2 = Math.sin(wx * -0.01 + wy * 0.023 + T * 0.35), swell = (e1 + e2) * 0.12;
-      const web = ((1 - Math.abs(e1)) ** 5 + (1 - Math.abs(e2)) ** 5) * 0.75;
-      const sx = Math.max(-1.2, Math.min(1.2, (h[k + 1] - h[k - 1]) * 0.5)) + swell * 0.5, sy = Math.max(-1.2, Math.min(1.2, (h[k + w] - h[k - w]) * 0.5)) + swell * 0.4;
-      const lap = h[k - 1] + h[k + 1] + h[k - w] + h[k + w] - 4 * h[k], cau = Math.max(-1, Math.min(1.6, -lap * 3.2 + web - 0.22));
-      const x = X0 - DEEP * (LX + sx * 0.55), y = Y0 - DEEP * (LY + sy * 0.55);
+      let ux = 0, uy = 0;
+      for (let n = 0; n < 6; n++) {
+        const q = SWELL[n], c = cos_(q.kx * gx + q.ky * gy + q.at);
+        ux += c * q.dx;
+        uy += c * q.dy;
+      }
+      const dp = dp_[k];
+      ux *= dp;
+      uy *= dp;
+      const ax = gx - ux, ay = gy - uy;
+      let xx = 0, yy = 0, xy = 0;
+      for (let n = 0; n < 6; n++) {
+        const q = SWELL[n], c = sin_(q.kx * ax + q.ky * ay + q.at);
+        xx -= c * q.xx;
+        yy -= c * q.yy;
+        xy -= c * q.xy;
+      }
+      const tr = xx + yy, qd = xx * yy - xy * xy;
+      const sx = Math.max(-1.2, Math.min(1.2, (h[k + 1] - h[k - 1]) * 0.5)) * dp + ux * 0.016, sy = Math.max(-1.2, Math.min(1.2, (h[k + w] - h[k - w]) * 0.5)) * dp + uy * 0.016;
+      sx_[k] = sx;
+      sy_[k] = sy;
+      const lap = h[k - 1] + h[k + 1] + h[k - w] + h[k + w] - 4 * h[k], lp = -lap * 3.2 * dp, cau = glow(dp, tr, qd, lp);
+      sun_[k] = cau * dp;
+      const x = X0 - fall * (LX + sx * 0.55), y = Y0 - fall * (LY + sy * 0.55);
       let sh = 0, C = null;
       for (const b of B) {
         const dx = x - b[0], dy = y - b[1], px = Math.abs(dx * b[2] + dy * b[3]) - b[4], py = Math.abs(dy * b[2] - dx * b[3]) - b[5];
-        if (px > SOFT || py > SOFT) continue;
+        if (px > soft || py > soft) continue;
         const d = px > 0 && py > 0 ? Math.hypot(px, py) : Math.max(px, py);
-        let q = Math.max(0, Math.min(1, (SOFT - d) / (2 * SOFT)));
-        q = q * q * (3 - 2 * q);
+        let q = Math.max(0, Math.min(1, (soft - d) / (2 * soft)));
+        q = q * q * (3 - 2 * q) * b[7];
         if (q > sh) {
           sh = q;
           C = b[6];
         }
       }
-      const a = base * (1 - cau) + sh * 0.25 * (1 - Math.max(0, cau) * 0.3);
-      let R = 40, G = 44, U = 50;
-      if (C && sh) {
-        const m = 0.34 * sh;
-        R += (C[0] - R) * m;
-        G += (C[1] - G) * m;
-        U += (C[2] - U) * m;
+      let R = base * dp * drink[0] * (1 - glow(dp * INDEX[0], tr, qd, lp)), G = base * dp * drink[1] * (1 - cau), U = base * dp * drink[2] * (1 - glow(dp * INDEX[2], tr, qd, lp));
+      if (gold && cau > 0) {
+        U += gold * cau * dp;
+        G += gold * 0.3 * cau * dp;
       }
-      D[z] = R;
-      D[z + 1] = G;
-      D[z + 2] = U;
-      D[z + 3] = Math.max(0, Math.min(1, a)) * 255;
+      if (sh) {
+        const a2 = sh * cast * (1 - Math.max(0, cau) * 0.3), m = C ? 0.34 * sh : 0, ink2 = (k0, c) => (1 - (k0 + ((C ? c : k0) - k0) * m) / 255) * a2;
+        R += ink2(dark[0], C && C[0]);
+        G += ink2(dark[1], C && C[1]);
+        U += ink2(dark[2], C && C[2]);
+      }
+      const a = Math.max(0, Math.min(1, Math.max(R, G, U)));
+      if (a > 0) {
+        D[z] = 255 * (1 - Math.max(0, R) / a);
+        D[z + 1] = 255 * (1 - Math.max(0, G) / a);
+        D[z + 2] = 255 * (1 - Math.max(0, U) / a);
+      }
+      D[z + 3] = a * 255;
+      if (wash && cau * dp > 0) {
+        let q = Math.min(1, cau * dp / 1.3);
+        q = wash * q * q * (3 - 2 * q) * (1 - sh);
+        const A = q + a * (1 - q), f = A > 0 ? q / A : 0;
+        D[z] += (255 - D[z]) * f;
+        D[z + 1] += (255 - D[z + 1]) * f;
+        D[z + 2] += (252 - D[z + 2]) * f;
+        D[z + 3] = A * 255;
+      }
     }
+    bnd(0, sx_);
+    bnd(0, sy_);
+    bnd(0, sun_);
     lx.putImageData(li, 0, 0);
     cx.imageSmoothingEnabled = true;
     cx.imageSmoothingQuality = "high";
@@ -836,26 +1028,63 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
     cx.clearRect(0, 0, DW, DH);
     light();
     panes();
-    cx.strokeStyle = "rgba(44,42,40,.085)";
+    const on = deep && sx_ && sx_.length === S, m = on ? HELD : 1;
+    cx.save();
+    if (laid) {
+      const c = laid(at);
+      if (c.r > 0) {
+        cx.beginPath();
+        cx.rect(0, 0, DW, DH);
+        cx.arc(c.x, c.y, c.r, 0, TAU);
+        cx.clip("evenodd");
+      }
+    }
+    if (plaid) for (const V of [1, 0]) for (let c = -2, e = (V ? DW : DH) / LINE + 1; c < e; c++) {
+      const q = ((c + (V === (X ? 1 : 0) ? O || 0 : 0)) % 6 + 6) % 6, band = (p2, w_, a) => {
+        cx.fillStyle = `rgba(136,146,164,${a})`;
+        V ? cx.fillRect(p2, 0, w_, DH) : cx.fillRect(0, p2, DW, w_);
+      };
+      if (q === 0) band(c * LINE, LINE * 2, 0.03);
+      if (q === 3) band(c * LINE, LINE * 0.5, 0.025);
+      if (q === 4) band(c * LINE + 12, 5, 0.045);
+    }
+    cx.strokeStyle = plaid ? "rgba(60,76,104,.06)" : "rgba(44,42,40,.085)";
     cx.lineWidth = 1;
     cx.beginPath();
     for (let j = 0; j < hl.r; j++) for (let i = 0; i < hl.c; i++) {
       const k = i + hl.c * j;
-      cx[i ? "lineTo" : "moveTo"](i * STEP + hl.dx[k], j * LINE + hl.dy[k]);
+      let x = i * STEP + hl.dx[k] * m, y = j * LINE + hl.dy[k] * m;
+      if (on) {
+        const a = sample(sx_, x, y), b = sample(sy_, x, y);
+        x += FLOOR * a;
+        y += FLOOR * b;
+      }
+      cx[i ? "lineTo" : "moveTo"](x, y);
     }
     for (let i = 0; i < vl.c; i++) for (let j = 0; j < vl.r; j++) {
       const k = i + vl.c * j;
-      cx[j ? "lineTo" : "moveTo"](i * LINE + vl.dx[k], j * STEP + vl.dy[k]);
+      let x = i * LINE + vl.dx[k] * m, y = j * STEP + vl.dy[k] * m;
+      if (on) {
+        const a = sample(sx_, x, y), b = sample(sy_, x, y);
+        x += FLOOR * a;
+        y += FLOOR * b;
+      }
+      cx[j ? "lineTo" : "moveTo"](x, y);
     }
     cx.stroke();
+    cx.restore();
     drawInk();
-    for (const q of plants) if (q.on && q.x !== null && near.has(q.el)) bloomDraw(q);
+    for (const q of plants) if (q.on && q.x !== null && near.has(q.el) && (q.f ?? 1) > 0.01) {
+      cx.globalAlpha = q.f ?? 1;
+      bloomDraw(q);
+    }
+    cx.globalAlpha = 1;
   }
   let last = performance.now();
   function frame(now) {
     if (!still) requestAnimationFrame(frame);
     if (TOUCH && now - last < 27) return;
-    const gone = (now - last) / 1e3, dt = Math.min(0.034, gone);
+    const gone = Math.max(1e-3, (now - last) / 1e3), dt = Math.min(0.034, gone);
     last = now;
     follow();
     const s0 = -(X ? bx0 : by0);
@@ -879,13 +1108,14 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
       draw();
       return;
     }
-    stir();
+    stir(dt);
     clock += dt;
     let floats = false;
     for (const b of bodies) if (b.float && b.live) {
       floats = true;
-      moor(b, dt);
+      (b.roam ? roam : moor)(b, dt);
       b.el.style.transform = `translate(${b.x.toFixed(2)}px,${b.y.toFixed(2)}px) rotate(${b.a.toFixed(5)}rad)`;
+      if (b.also) b.also.style.transform = b.el.style.transform;
     }
     const alive = drift(dt);
     if (!awake && !floats && !alive) return;
@@ -911,6 +1141,12 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
     for (const B of blocks) if (f.contains(B.el)) measure(B);
   }, true);
   let rt, was = innerWidth;
+  if (!still) setInterval(() => {
+    if (W && document.documentElement.clientWidth !== W) {
+      was = 0;
+      dispatchEvent(new Event("resize"));
+    }
+  }, 1e3);
   addEventListener("resize", () => {
     if (TOUCH && innerWidth === was) return;
     was = innerWidth;
@@ -918,12 +1154,21 @@ function Water({ host, axis = "y", words = "", ink = "", hung = "", float = "", 
     rt = setTimeout(() => {
       build();
       blocks.forEach(measure);
-      grow();
+      resettle();
       if (!still) spill();
       if (still) requestAnimationFrame(frame);
     }, 150);
   });
-  return { slip: (px) => {
+  function ring(x, y, r, s) {
+    if (still || !hv || hv.length !== S) return;
+    const [ax, ay] = at(x, y);
+    awake = true;
+    for (let j = 1; j <= M; j++) for (let i = 1; i <= N; i++) {
+      const d = (Math.hypot((i - 0.5) * H - ax, (j - 0.5) * H - ay) - r) / 15;
+      if (d < 3 && d > -3) hv[i + (N + 2) * j] += s * (1 - d * d) * Math.exp(-d * d / 2);
+    }
+  }
+  return { add, drop, ring, still, slip: (px) => {
     slip += px;
   }, get plants() {
     return plants;
