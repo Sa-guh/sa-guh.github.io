@@ -97,7 +97,6 @@ canvas#wall {
   pointer-events: none;
 }
 .door {
-  pointer-events: auto;
   width: min(23vw, 250px);
   display: flex;
   flex-direction: column;
@@ -203,6 +202,23 @@ canvas#wall,
 canvas#wall {
   height: 100dvh;
 }
+.door > :is(.name, .line, .wake, .resting) {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.orb {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  border-radius: 50%;
+  touch-action: pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
 @media (max-width:760px) {
   .doors {
     top: max(142px, 17.5svh);
@@ -242,6 +258,7 @@ canvas#wall {
     grid-column: 2;
     text-align: left;
     max-width: none;
+    justify-self: start;
   }
   .name {
     margin-top: 0;
@@ -270,6 +287,7 @@ canvas#wall {
   .door-wrap:nth-child(2) :is(.name, .line, .wake, .resting) {
     grid-column: 1;
     text-align: right;
+    justify-self: end;
   }
   .house,
   .tl {
@@ -1971,8 +1989,38 @@ function frame(now) {
     };
     size();
     addEventListener("resize", size);
-    door.addEventListener("pointerenter", () => hot = 1);
-    door.addEventListener("pointerleave", () => hot = 0);
+    const orb = document.createElement("a");
+    orb.className = "orb";
+    if (door.href) orb.href = door.href;
+    orb.draggable = false;
+    orb.tabIndex = -1;
+    orb.setAttribute("aria-hidden", "true");
+    document.body.appendChild(orb);
+    let ob = [0, 0, 0, true], from = null;
+    orb.addEventListener("pointerdown", (e) => from = [e.clientX, e.clientY]);
+    orb.addEventListener("click", (e) => {
+      if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 10) e.preventDefault();
+    });
+    const carry2 = (x, y, r, on) => {
+      if (Math.abs(x - ob[0]) + Math.abs(y - ob[1]) > 0.4) {
+        orb.style.transform = `translate(${(x - ob[2]).toFixed(1)}px,${(y - ob[2]).toFixed(1)}px)`;
+        ob[0] = x;
+        ob[1] = y;
+      }
+      if (Math.abs(r - ob[2]) > 0.5) {
+        ob[2] = r;
+        orb.style.width = orb.style.height = 2 * r + "px";
+        orb.style.transform = `translate(${(x - r).toFixed(1)}px,${(y - r).toFixed(1)}px)`;
+      }
+      if (on !== ob[3]) {
+        ob[3] = on;
+        orb.style.pointerEvents = on ? "" : "none";
+      }
+    };
+    for (const el of [door, orb]) {
+      el.addEventListener("pointerenter", () => hot = 1);
+      el.addEventListener("pointerleave", () => hot = 0);
+    }
     for (let k = 0; k < 2 + idx; k++) {
       const a = rnd(0, TAU), c = Math.cos(a), s = Math.sin(a);
       Rm = Rm.map((r) => [r[0] * c - r[2] * s, r[1], r[0] * s + r[2] * c]);
@@ -2103,6 +2151,7 @@ function frame(now) {
         b.py = cy0;
         b.k = S2.chunks ? S2.body ?? 1 : 1;
       }
+      carry2(cx0, cy0, Math.max(TOUCH ? 34 : 0, R * 1.2), !S2.chunks);
       if (S2.chunks) g.clearRect(0, 0, W, Hh);
       else {
         const o = S2.inked;
